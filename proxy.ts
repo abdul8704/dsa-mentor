@@ -19,6 +19,12 @@ function isAuthCallback(path: string): boolean {
 export async function proxy(req: NextRequest) {
     const path = req.nextUrl.pathname;
 
+    // FORGE handlers authenticate the bearer token before any database access.
+    // Keep this decision independent of the hosting provider's matcher compilation.
+    if (/^\/api\/v1\/integrations\/forge\/(stats|activity|problems|contests)\/?$/.test(path)) {
+        return NextResponse.next();
+    }
+
     if (isAuthCallback(path)) {
         return NextResponse.next();
     }
@@ -70,9 +76,9 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
     matcher: [
-        // api/public is the anonymous, opt-in public API. api/widget and FORGE are
-        // token-authenticated APIs: no session lookup or auth redirects
+        // api/public is the anonymous, opt-in public API. api/widget is a
+        // token-authenticated API: no session lookup or auth redirects
         // (see app/api/public/v1/ and app/api/widget/v1/).
-        "/((?!_next/static|_next/image|favicon.ico|api/public|api/widget|api/v1/integrations/forge/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+        "/((?!_next/static|_next/image|favicon.ico|api/public|api/widget|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
     ],
 };

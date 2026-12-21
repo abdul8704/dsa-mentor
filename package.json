@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "test:forge": "node tests/forge.test.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
@@ -25,6 +26,7 @@
     "supabase": "^2.109.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/nodemailer": "^8.0.1",

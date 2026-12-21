@@ -1,0 +1,1221 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AlgoMentor FORGE",
+    "version": "1.0.0",
+    "description": "GET only. Inclusive Asia/Kolkata dates through today. Unknown, empty or duplicate parameters rejected. Null means unavailable. First solves are unique by platform and problem ID."
+  },
+  "servers": [
+    {
+      "url": "https://algomentor.abdul-aziz.dev"
+    }
+  ],
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Activity": {
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "contests": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "date": {
+                  "type": "string"
+                },
+                "difficulty": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Distribution"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "platforms": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "platform": {
+                        "$ref": "#/components/schemas/Platform"
+                      },
+                      "solved": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "platform",
+                      "solved"
+                    ],
+                    "type": "object"
+                  },
+                  "type": "array"
+                },
+                "totalSolved": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "date",
+                "totalSolved",
+                "platforms",
+                "difficulty",
+                "contests"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "generatedAt": {
+            "type": "string"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          },
+          "source": {
+            "const": "algomentor",
+            "type": "string"
+          },
+          "sync": {
+            "items": {
+              "$ref": "#/components/schemas/Sync"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "const": "Asia/Kolkata",
+            "type": "string"
+          }
+        },
+        "required": [
+          "days",
+          "generatedAt",
+          "lastSyncedAt",
+          "schemaVersion",
+          "source",
+          "sync",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "Contest": {
+        "additionalProperties": false,
+        "properties": {
+          "contestId": {
+            "type": "string"
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "newRating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "previousRating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rank": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ratingChange": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "platform",
+          "contestId",
+          "date",
+          "rank",
+          "previousRating",
+          "newRating",
+          "ratingChange"
+        ],
+        "type": "object"
+      },
+      "Contests": {
+        "additionalProperties": false,
+        "properties": {
+          "generatedAt": {
+            "type": "string"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Contest"
+            },
+            "type": "array"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          },
+          "source": {
+            "const": "algomentor",
+            "type": "string"
+          },
+          "sync": {
+            "items": {
+              "$ref": "#/components/schemas/Sync"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "const": "Asia/Kolkata",
+            "type": "string"
+          }
+        },
+        "required": [
+          "generatedAt",
+          "hasMore",
+          "items",
+          "lastSyncedAt",
+          "limit",
+          "page",
+          "schemaVersion",
+          "source",
+          "sync",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "Difficulty": {
+        "enum": [
+          "easy",
+          "medium",
+          "hard",
+          "very hard",
+          "unclassified"
+        ],
+        "type": "string"
+      },
+      "Distribution": {
+        "additionalProperties": false,
+        "properties": {
+          "easy": {
+            "type": "number"
+          },
+          "hard": {
+            "type": "number"
+          },
+          "medium": {
+            "type": "number"
+          },
+          "unclassified": {
+            "type": "number"
+          },
+          "very hard": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "easy",
+          "medium",
+          "hard",
+          "very hard",
+          "unclassified"
+        ],
+        "type": "object"
+      },
+      "Failure": {
+        "additionalProperties": false,
+        "properties": {
+          "error": {
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "enum": [
+                  "INVALID_QUERY",
+                  "UNAUTHORIZED",
+                  "NOT_FOUND",
+                  "METHOD_NOT_ALLOWED",
+                  "RATE_LIMITED",
+                  "INTERNAL_ERROR"
+                ],
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ],
+            "type": "object"
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "error"
+        ],
+        "type": "object"
+      },
+      "Platform": {
+        "enum": [
+          "leetcode",
+          "codeforces",
+          "atcoder",
+          "cses"
+        ],
+        "type": "string"
+      },
+      "Problem": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "difficulty": {
+            "$ref": "#/components/schemas/Difficulty"
+          },
+          "firstSolvedAt": {
+            "type": "string"
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          },
+          "problemId": {
+            "type": "string"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "platform",
+          "problemId",
+          "title",
+          "url",
+          "difficulty",
+          "tags",
+          "firstSolvedAt",
+          "date"
+        ],
+        "type": "object"
+      },
+      "Problems": {
+        "additionalProperties": false,
+        "properties": {
+          "generatedAt": {
+            "type": "string"
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "type": "array"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "limit": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          },
+          "source": {
+            "const": "algomentor",
+            "type": "string"
+          },
+          "sync": {
+            "items": {
+              "$ref": "#/components/schemas/Sync"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "const": "Asia/Kolkata",
+            "type": "string"
+          }
+        },
+        "required": [
+          "generatedAt",
+          "hasMore",
+          "items",
+          "lastSyncedAt",
+          "limit",
+          "page",
+          "schemaVersion",
+          "source",
+          "sync",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "Stats": {
+        "additionalProperties": false,
+        "properties": {
+          "generatedAt": {
+            "type": "string"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platforms": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "accountSyncedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "available": {
+                  "type": "boolean"
+                },
+                "contestsLast30Days": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "contestsLast7Days": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "difficulty": {
+                  "anyOf": [
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "easy": {
+                          "type": "number"
+                        },
+                        "hard": {
+                          "type": "number"
+                        },
+                        "medium": {
+                          "type": "number"
+                        },
+                        "unclassified": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "easy",
+                        "medium",
+                        "hard",
+                        "unclassified"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "historyComplete": {
+                  "type": "boolean"
+                },
+                "lastSyncedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "platform": {
+                  "$ref": "#/components/schemas/Platform"
+                },
+                "rating": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "current": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "peak": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "current",
+                    "peak"
+                  ],
+                  "type": "object"
+                },
+                "solvedLast30Days": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "solvedLast7Days": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "solvedToday": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "solvedYesterday": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "totalSolved": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "username": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "accountSyncedAt",
+                "available",
+                "contestsLast30Days",
+                "contestsLast7Days",
+                "difficulty",
+                "historyComplete",
+                "lastSyncedAt",
+                "platform",
+                "rating",
+                "solvedLast30Days",
+                "solvedLast7Days",
+                "solvedToday",
+                "solvedYesterday",
+                "totalSolved",
+                "username"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "schemaVersion": {
+            "const": 1,
+            "type": "number"
+          },
+          "source": {
+            "const": "algomentor",
+            "type": "string"
+          },
+          "summary": {
+            "additionalProperties": false,
+            "properties": {
+              "contestsLast30Days": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "contestsLast7Days": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "currentStreak": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "difficulty": {
+                "anyOf": [
+                  {
+                    "additionalProperties": false,
+                    "properties": {
+                      "easy": {
+                        "type": "number"
+                      },
+                      "hard": {
+                        "type": "number"
+                      },
+                      "medium": {
+                        "type": "number"
+                      },
+                      "unclassified": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "easy",
+                      "medium",
+                      "hard",
+                      "unclassified"
+                    ],
+                    "type": "object"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "longestStreak": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "solvedLast30Days": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "solvedLast7Days": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "solvedToday": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "solvedYesterday": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "totalSolved": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "contestsLast30Days",
+              "contestsLast7Days",
+              "currentStreak",
+              "difficulty",
+              "longestStreak",
+              "solvedLast30Days",
+              "solvedLast7Days",
+              "solvedToday",
+              "solvedYesterday",
+              "totalSolved"
+            ],
+            "type": "object"
+          },
+          "sync": {
+            "items": {
+              "$ref": "#/components/schemas/Sync"
+            },
+            "type": "array"
+          },
+          "timezone": {
+            "const": "Asia/Kolkata",
+            "type": "string"
+          }
+        },
+        "required": [
+          "generatedAt",
+          "lastSyncedAt",
+          "platforms",
+          "schemaVersion",
+          "source",
+          "summary",
+          "sync",
+          "timezone"
+        ],
+        "type": "object"
+      },
+      "Sync": {
+        "additionalProperties": false,
+        "properties": {
+          "accountSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "historyComplete": {
+            "type": "boolean"
+          },
+          "lastSyncedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "platform": {
+            "$ref": "#/components/schemas/Platform"
+          }
+        },
+        "required": [
+          "platform",
+          "lastSyncedAt",
+          "accountSyncedAt",
+          "available",
+          "historyComplete"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/integrations/forge/stats": {
+      "get": {
+        "operationId": "getForgeStats",
+        "summary": "Platform totals and first-solve windows ending today, including today.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stats"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials or missing integration configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "GET required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Snapshot unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/forge/activity": {
+      "get": {
+        "operationId": "getForgeActivity",
+        "summary": "Daily first solves and contests. Both dates required, maximum 90 inclusive days.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Activity"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials or missing integration configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "GET required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Snapshot unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/forge/problems": {
+      "get": {
+        "operationId": "getForgeProblems",
+        "summary": "First solves newest first. Exact tag match.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Platform"
+            }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Difficulty"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "\\S"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999,
+              "default": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 25
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problems"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials or missing integration configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "GET required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Snapshot unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/integrations/forge/contests": {
+      "get": {
+        "operationId": "getForgeContests",
+        "summary": "Stored participation newest first, undated last. Previous rating precedes filtering.",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "platform",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Platform"
+            }
+          },
+          {
+            "name": "difficulty",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/Difficulty"
+            }
+          },
+          {
+            "name": "tag",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "\\S"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Snapshot",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Contests"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid query",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid credentials or missing integration configuration",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown resource",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "GET required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit reached",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Snapshot unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Failure"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

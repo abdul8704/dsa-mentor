@@ -70,9 +70,9 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
     matcher: [
-        // api/public is the anonymous, opt-in public API and api/widget is the
-        // token-authenticated widget API: no session lookup or auth redirects
+        // api/public is the anonymous, opt-in public API. api/widget and FORGE are
+        // token-authenticated APIs: no session lookup or auth redirects
         // (see app/api/public/v1/ and app/api/widget/v1/).
-        "/((?!_next/static|_next/image|favicon.ico|api/public|api/widget|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+        "/((?!_next/static|_next/image|favicon.ico|api/public|api/widget|api/v1/integrations/forge/|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
     ],
 };
